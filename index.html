@@ -145,6 +145,9 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .post .art{height:150px;display:flex;align-items:end;padding:16px}
 .post .body{padding:18px}
 .post .body p{color:var(--muted);font-size:15px;margin:0}
+.post .date{font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.article{max-width:760px;font-size:17px;line-height:1.7}.article h3{margin-top:32px}.article .lead{font-size:19px}.article ul,.article ol{padding-left:22px}.article li{margin-bottom:6px}.article a{color:var(--acc);font-weight:600}.article table{width:100%;margin:12px 0;font-size:15px}.article td,.article th{white-space:normal;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+.tblwrap{overflow-x:auto}
 
 /* newsletter, forms */
 .news{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
@@ -275,7 +278,13 @@ footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-
 <!-- BLOG -->
 <div data-view="blog">
   <div class="page-top"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / Blog</div><h1>Articles and guides</h1><p>Clear explainers on mutual funds, stocks, tax and personal finance.</p></div></div>
-  <section class="band"><div class="wrap"><div class="posts" id="allPosts"></div><p class="sample">Sample article titles shown.</p></div></section>
+  <section class="band"><div class="wrap"><div class="posts" id="allPosts"></div><p class="sample">A new article every Friday on the latest tax and personal finance news.</p></div></section>
+</div>
+
+<!-- SINGLE ARTICLE -->
+<div data-view="article">
+  <div class="page-top"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / <a href="#blog">Blog</a></div><h1 id="artTitle"></h1><p id="artMeta"></p></div></div>
+  <section class="band"><div class="wrap"><article class="article" id="artBody"></article><p style="margin-top:32px"><a class="btn btn-ghost" href="#blog">← All articles</a></p></div></section>
 </div>
 
 <!-- ABOUT -->
@@ -408,6 +417,7 @@ footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-
   </div>
 </footer>
 
+<script src="blog/posts.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -463,17 +473,26 @@ const book = b => `<div class="book">
 $('homeBooks').innerHTML = BOOKS.map(book).join('');
 $('allBooks').innerHTML = BOOKS.map(book).join('');
 
-const POSTS = [
-  {t:'Old vs new tax regime: which one should you pick in 2026?', d:'A simple rule of thumb based on how much you claim in deductions.', cat:'Tax', c:'#ff6a3d'},
-  {t:'Step-up SIP: the small change that can double your corpus', d:'Why raising your SIP by 10% each year matters more than chasing returns.', cat:'Mutual funds', c:'#178a5c'},
-  {t:'Should you prepay your home loan or invest the money?', d:'We run the numbers for a ₹50 lakh loan both ways.', cat:'Loans', c:'#3b5bdb'},
-  {t:'LTCG at 12.5%: how equity taxation works now', d:'Holding periods, the ₹1.25 lakh exemption and tax harvesting.', cat:'Tax', c:'#9b5de5'},
-  {t:'Index funds vs active funds for beginners', d:'Costs, consistency and what the data says over ten years.', cat:'Mutual funds', c:'#0f7c8c'},
-  {t:'Building an emergency fund in 6 months', d:'How much you need and where to park it.', cat:'Basics', c:'#c98500'}
-];
-const post = p => `<a class="post" href="#blog"><div class="art" style="background:${p.c}"><span class="tag" style="background:rgba(255,255,255,.92);color:#111;margin:0">${esc(p.cat)}</span></div><div class="body"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></a>`;
-$('homePosts').innerHTML = POSTS.slice(0,3).map(post).join('');
-$('allPosts').innerHTML = POSTS.map(post).join('');
+const POSTS = window.EQ_POSTS || [];
+const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'});
+const post = p => `<a class="post" href="#blog/${p.slug}"><div class="art" style="background:${p.c}"><span class="tag" style="background:rgba(255,255,255,.92);color:#111;margin:0">${esc(p.cat)}</span></div><div class="body"><div class="date">${fmtDate(p.date)} · ${p.read} min read</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></a>`;
+const noPosts = '<p class="muted">The first article is on its way.</p>';
+$('homePosts').innerHTML = POSTS.slice(0,3).map(post).join('') || noPosts;
+$('allPosts').innerHTML = POSTS.map(post).join('') || noPosts;
+async function openPost(slug) {
+  const p = POSTS.find(x => x.slug === slug);
+  if (!p) { location.hash = '#blog'; return; }
+  $('artTitle').textContent = p.t;
+  $('artMeta').textContent = `${fmtDate(p.date)} · ${p.read} min read · By Akshat Sinha`;
+  $('artBody').innerHTML = '<p class="muted">Loading…</p>';
+  document.title = p.t + ' · EquityDecoded';
+  try {
+    const r = await fetch(`blog/${slug}.html`);
+    if (!r.ok) throw 0;
+    $('artBody').innerHTML = await r.text();
+    $('artBody').querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'tblwrap'; t.replaceWith(w); w.appendChild(t); });
+  } catch { $('artBody').innerHTML = '<p>Sorry, this article could not be loaded. Please refresh the page.</p>'; }
+}
 
 /* ---------- shared UI builders ---------- */
 const field = (id, label, min, max, step, val, pre = '₹', suf = '') => `<div class="f">
@@ -795,6 +814,7 @@ document.addEventListener('click', e => {
 const views = [...document.querySelectorAll('[data-view]')];
 function route() {
   let h = location.hash.slice(1) || 'home';
+  if (h.startsWith('blog/')) { show('article'); document.querySelector('[data-nav="blog"]').classList.add('on'); openPost(h.slice(5)); window.scrollTo(0, 0); return; }
   if (h === 'newsletter') { show('home'); return; }
   if (!views.some(v => v.dataset.view === h)) h = 'home';
   show(h); window.scrollTo(0, 0);
