@@ -205,7 +205,7 @@ footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-
       <a href="#blog" data-nav="blog">Blog</a>
       <a href="#about" data-nav="about">About</a>
       <a href="#contact" data-nav="contact">Contact</a>
-      <a href="#newsletter" class="btn btn-acc" style="margin-left:8px;opacity:1">Free newsletter</a>
+      <a href="#newsletter" class="btn btn-acc" style="margin-left:8px;opacity:1">Free guide</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -414,14 +414,17 @@ footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-
 <!-- NEWSLETTER (shared band) -->
 <section class="band dark" id="newsletter">
   <div class="wrap news">
-    <div>
-      <h2>One email a week. Zero jargon.</h2>
-      <p style="opacity:.82;font-size:17px">Market moves explained, a tax tip you can use, and early access to new books. Join readers who want to get better with money.</p>
+    <div style="display:flex;gap:24px;align-items:center">
+      <img src="covers/starter-guide.jpg" alt="Cover of the free starter guide" style="width:120px;border-radius:8px;box-shadow:0 18px 30px -12px rgba(0,0,0,.6);flex:none">
+      <div>
+        <h2>Get the free starter guide</h2>
+        <p style="opacity:.82;font-size:17px;margin:0">Enter your email and get <b>Start Here: 7 Money Steps</b>, a free PDF guide by Akshat Sinha. You'll also get one simple money email a week. Unsubscribe anytime.</p>
+      </div>
     </div>
     <form id="newsForm">
       <div class="subscribe">
         <input id="n-email" type="email" placeholder="you@example.com" aria-label="Email address" required autocomplete="email">
-        <button class="btn btn-acc" type="submit">Subscribe</button>
+        <button class="btn btn-acc" type="submit">Send me the free guide</button>
       </div>
       <div class="msg" id="newsMsg" role="status"></div>
     </form>
@@ -833,7 +836,23 @@ function hero() {
 $('h-amt').addEventListener('input', hero); $('h-yrs').addEventListener('input', hero);
 
 /* ---------- forms (not connected yet) ---------- */
-$('newsForm').addEventListener('submit', e => { e.preventDefault(); T('newsMsg', 'Thanks! Newsletter sign-up will go live once the email service is connected.'); });
+/* Email sign-up. Paste the MailerLite form action URL here once the account is ready,
+   e.g. 'https://assets.mailerlite.com/jsonp/ACCOUNT_ID/forms/FORM_ID/subscribe'. */
+const MAILERLITE_ACTION = '';
+$('newsForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('n-email').value.trim(), msg = $('newsMsg');
+  if (!MAILERLITE_ACTION) { msg.innerHTML = 'Thanks! Here is your free guide: <a href="free/starter-guide.pdf" style="color:#ff8a63">download the PDF</a>.'; return; }
+  msg.textContent = 'Sending…';
+  try {
+    const body = new FormData(); body.append('fields[email]', email); body.append('ml-submit', '1'); body.append('anticsrf', 'true');
+    const r = await fetch(MAILERLITE_ACTION, {method:'POST', body});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || d.success === false) throw new Error();
+    msg.textContent = 'Check your inbox! Confirm your email and the free guide will be on its way.';
+    e.target.reset();
+  } catch { msg.textContent = 'Something went wrong. Please try again, or email eqdecoded@gmail.com.'; }
+});
 $('contactForm').addEventListener('submit', e => { e.preventDefault(); T('contactMsg', 'The contact form is not connected yet. Please email eqdecoded@gmail.com for now.'); });
 document.addEventListener('click', e => {
   const b = e.target.closest('.buy'); if (!b) return;
