@@ -282,8 +282,8 @@ footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-
   <section class="band"><div class="wrap about">
     <div class="portrait">Your photo goes here</div>
     <div>
-      <h2>Hi, we're Vipul and Akshat.</h2>
-      <p>EquityDecoded started with one idea: most people don't avoid investing because it is hard, they avoid it because nobody explains it simply. Here we break down mutual funds, stocks, tax and loans into steps you can act on today.</p>
+      <h2>Hi, I'm Akshat Sinha.</h2>
+      <p>EquityDecoded started with one idea: most people don't avoid investing because it is hard, they avoid it because nobody explains it simply. Here I break down mutual funds, stocks, tax and loans into steps you can act on today.</p>
       <p>Everything on this site is free to use. The calculators follow current Indian tax rules, and the books go deeper for those who want a complete plan.</p>
       <h3 style="margin-top:28px">What you'll find here</h3>
       <p class="muted">Calculators for every money decision, ebooks that build a full financial plan, and weekly articles and videos on markets and personal finance.</p>
@@ -313,10 +313,9 @@ footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-
     </form>
     <div class="panel">
       <h3>Other ways to reach us</h3>
-      <p class="muted">Email: hello@equitydecoded.in</p>
+      <p>Email: <a href="mailto:eqdecoded@gmail.com" style="font-weight:700;color:var(--acc)">eqdecoded@gmail.com</a></p>
       <p class="muted">For brand partnerships, please mention your company and timeline.</p>
       <p class="muted">We read every message and usually reply within two working days.</p>
-      <p class="sample">Placeholder email address shown.</p>
     </div>
   </div></section>
 </div>
@@ -738,7 +737,7 @@ $('h-amt').addEventListener('input', hero); $('h-yrs').addEventListener('input',
 
 /* ---------- forms (not connected yet) ---------- */
 $('newsForm').addEventListener('submit', e => { e.preventDefault(); T('newsMsg', 'Thanks! Newsletter sign-up will go live once the email service is connected.'); });
-$('contactForm').addEventListener('submit', e => { e.preventDefault(); T('contactMsg', 'The contact form is not connected yet. Please email hello@equitydecoded.in for now.'); });
+$('contactForm').addEventListener('submit', e => { e.preventDefault(); T('contactMsg', 'The contact form is not connected yet. Please email eqdecoded@gmail.com for now.'); });
 document.addEventListener('click', e => {
   const b = e.target.closest('.buy'); if (!b) return;
   b.textContent = b.dataset.free === '1' ? 'Download link coming soon' : 'Checkout coming soon';
