@@ -173,14 +173,27 @@ footer h4{margin:0 0 10px;font-size:15px}
 footer a{display:block;text-decoration:none;opacity:.78;padding:4px 0}
 footer a:hover{opacity:1}
 .legal{max-width:820px}.legal h3{margin-top:28px}.legal ul{padding-left:20px}.legal li{margin-bottom:6px}.legal a{color:var(--acc);font-weight:600}
-.vids{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-.vid{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;border-radius:18px}
-.vid .th{position:relative;aspect-ratio:16/9;background:var(--deep2) center/cover no-repeat}
-.vid .th::after{content:"";position:absolute;left:50%;top:50%;width:62px;height:44px;margin:-22px 0 0 -31px;border-radius:12px;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center/26px no-repeat}
-.vid .vt{padding:14px 16px 16px;font-weight:700;font-size:16px;line-height:1.3}
+.vids{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.shorts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,190px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.shorts .vid{scroll-snap-align:start}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;color:var(--ink);font:inherit;cursor:pointer;display:block;width:100%}
+.vid:hover{border-color:var(--acc)}
+.vid .th{display:block;width:100%;position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat}
+.shorts .vid .th{aspect-ratio:9/16}
+.vid .th::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:40px;margin:-20px 0 0 -28px;border-radius:12px;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center/24px no-repeat;opacity:.92}
+.vid .badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;z-index:1}
+.vid .vt{padding:12px 14px 14px;font-weight:700;font-size:15px;line-height:1.35}
+.vid .vt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shorts .vid .vt{font-size:14px;padding:10px 12px 12px}
 .vid .vt small{display:block;font-weight:500;color:var(--muted);margin-top:6px;font-size:13px}
-.player{aspect-ratio:16/9;max-width:960px;margin:0 auto 28px;border-radius:18px;overflow:hidden;background:#000}
-.player iframe{width:100%;height:100%;border:0;display:block}
+.vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin:8px 0 18px}
+.vhead h2{margin:0}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,15,12,.88);display:flex;align-items:center;justify-content:center;padding:56px 16px 16px}
+.modal[hidden]{display:none}
+.modal .frame{width:min(100%,1000px,calc((100vh - 90px)*16/9));aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.modal.short .frame{width:min(100%,calc((100vh - 90px)*9/16));aspect-ratio:9/16}
+.modal iframe{width:100%;height:100%;border:0;display:block}
+.modal .x{position:absolute;top:10px;right:12px;background:#fff;color:#111;width:44px;height:44px;padding:0;font-size:22px}
 .ig{margin-top:40px;background:var(--deep);color:var(--on);border-radius:22px;padding:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 .ig h2{color:var(--on)}.ig p{color:var(--on);opacity:.8;margin:0}
 footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:18px;font-size:13px;opacity:.7}
@@ -267,6 +280,8 @@ footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-
     <div class="wrap">
       <div class="head"><div><h2>Latest videos</h2><p class="muted">Watch on YouTube, follow on Instagram @equitydecodedd.</p></div><a class="btn btn-ghost" href="#videos">All videos</a></div>
       <div class="vids" id="homeVids"></div>
+      <div class="vhead" style="margin-top:32px"><h3 style="margin:0">Latest shorts</h3></div>
+      <div class="shorts" id="homeShorts"></div>
     </div>
   </section>
 
@@ -299,8 +314,10 @@ footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-
   <div class="page-top"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / Videos</div><h1>Videos</h1><p>Money, markets and tax explained on YouTube and Instagram. New YouTube uploads appear here automatically.</p>
   <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><a class="btn btn-acc yt-link" href="https://youtu.be/kLm02OTCL7g" rel="noopener">Subscribe on YouTube</a><a class="btn btn-ghost" href="https://www.instagram.com/equitydecodedd/" rel="noopener">Follow @equitydecodedd</a></div></div></div>
   <section class="band"><div class="wrap">
-    <div id="player" class="player" hidden></div>
+    <div class="vhead"><h2>Videos</h2><span class="muted" id="longCount"></span></div>
     <div class="vids" id="allVids"></div>
+    <div class="vhead" style="margin-top:44px"><h2>Shorts</h2><span class="muted" id="shortCount"></span></div>
+    <div class="shorts" id="allShorts"></div>
     <div class="ig">
       <div><h2>On Instagram</h2><p class="muted">Quick tips, reels and market updates every week.</p></div>
       <a class="btn btn-acc" href="https://www.instagram.com/equitydecodedd/" rel="noopener">Open @equitydecodedd</a>
@@ -430,6 +447,7 @@ footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-
     </form>
   </div>
 </section>
+<div class="modal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="Video player"><button class="btn x" id="vclose" type="button" aria-label="Close video">✕</button><div class="frame" id="vframe"></div></div>
 </main>
 
 <footer>
@@ -862,22 +880,29 @@ document.addEventListener('click', e => {
 
 /* ---------- videos (videos.json is refreshed automatically from YouTube) ---------- */
 let VIDS = {videos:[{id:'kLm02OTCL7g', title:'Buy a House or Rent? Financial Mistake or Smart Move?', published:''}]};
-const vcard = v => `<button class="vid" type="button" data-id="${esc(v.id)}"><div class="th" style="background-image:url('https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg')"></div><div class="vt">${esc(v.title)}${v.published ? `<small>${esc(new Date(v.published + 'T00:00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}))}</small>` : ''}</div></button>`;
+const vdate = v => v.published ? esc(new Date(v.published + 'T00:00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'})) : '';
+const vcard = v => `<button class="vid" type="button" data-id="${esc(v.id)}" data-short="${v.short ? 1 : 0}"><div class="th" style="background-image:url('https://i.ytimg.com/vi/${esc(v.id)}/${v.short ? 'hqdefault' : 'mqdefault'}.jpg')">${v.short ? '<span class="badge">Short</span>' : ''}</div><div class="vt"><span>${esc(v.title.trim().replace(/\s*#shorts\b/gi, ''))}</span>${v.published ? `<small>${vdate(v)}</small>` : ''}</div></button>`;
 function renderVids() {
-  const list = VIDS.videos || [];
-  $('homeVids').innerHTML = list.slice(0, 3).map(vcard).join('');
-  $('allVids').innerHTML = list.map(vcard).join('');
+  const list = VIDS.videos || [], long = list.filter(v => !v.short), shorts = list.filter(v => v.short);
+  $('homeVids').innerHTML = long.slice(0, 3).map(vcard).join('');
+  $('homeShorts').innerHTML = shorts.slice(0, 8).map(vcard).join('');
+  $('homeShorts').previousElementSibling.hidden = !shorts.length;
+  $('allVids').innerHTML = long.map(vcard).join('') || '<p class="muted">New videos coming soon.</p>';
+  $('allShorts').innerHTML = shorts.map(vcard).join('') || '<p class="muted">New shorts coming soon.</p>';
+  T('longCount', long.length + (long.length === 1 ? ' video' : ' videos')); T('shortCount', shorts.length + ' shorts');
   if (VIDS.channel_url) document.querySelectorAll('.yt-link').forEach(a => a.href = VIDS.channel_url + (VIDS.channel_id ? '?sub_confirmation=1' : ''));
 }
-function play(id) {
-  const p = $('player'); p.hidden = false;
-  p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+function play(id, short) {
+  const m = $('vmodal'); m.classList.toggle('short', short); m.hidden = false;
+  $('vframe').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $('vclose').focus();
 }
+function closeVid() { $('vmodal').hidden = true; $('vframe').innerHTML = ''; }
 document.addEventListener('click', e => {
-  const v = e.target.closest('.vid'); if (!v) return;
-  if (location.hash !== '#videos') { location.hash = 'videos'; setTimeout(() => play(v.dataset.id), 50); }
-  else { play(v.dataset.id); $('player').scrollIntoView({behavior:'smooth', block:'center'}); }
+  const v = e.target.closest('.vid'); if (v) return play(v.dataset.id, v.dataset.short === '1');
+  if (e.target.id === 'vmodal' || e.target.closest('#vclose')) closeVid();
 });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('vmodal').hidden) closeVid(); });
 renderVids();
 fetch('videos.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.videos && d.videos.length) { VIDS = d; renderVids(); } }).catch(() => {});
 
@@ -895,7 +920,7 @@ function show(h) {
   const sec = C[h] || h === 'calculators' ? 'calc' : h;
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === sec));
   $('links').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false');
-  if (h !== 'videos' && $('player')) { $('player').innerHTML = ''; $('player').hidden = true; }
+  if (!$('vmodal').hidden) closeVid();
   if (h === 'home') hero();
   if (F[h]) run(h);
   charts.forEach(c => { ro.unobserve(c); if (c.offsetParent) ro.observe(c); });
