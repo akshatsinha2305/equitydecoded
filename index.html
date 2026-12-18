@@ -196,6 +196,14 @@ footer a:hover{opacity:1}
 .modal .x{position:absolute;top:10px;right:12px;background:#fff;color:#111;width:44px;height:44px;padding:0;font-size:22px}
 .ig{margin-top:40px;background:var(--deep);color:var(--on);border-radius:22px;padding:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
 .ig h2{color:var(--on)}.ig p{color:var(--on);opacity:.8;margin:0}
+section.community{padding:22px 0;background:var(--card);border-bottom:1px solid var(--line)}
+.community .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{display:flex;align-items:center;gap:14px;text-decoration:none;padding:10px 6px;border-radius:14px}
+.stat:hover{background:var(--soft)}
+.stat svg{width:42px;height:42px;flex:none}
+.stat strong{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stat span{color:var(--muted);font-size:14px}.stat strong{color:var(--ink)}
+@media(max-width:640px){.community .wrap{grid-template-columns:minmax(0,1fr)}.stat{padding:6px}}
 footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:18px;font-size:13px;opacity:.7}
 
 [data-view]{display:none}[data-view].show{display:block}
@@ -259,6 +267,23 @@ footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-
         <svg class="chart" id="h-chart" style="height:170px" role="img" aria-label="SIP growth chart"></svg>
         <div class="legend"><span><b style="background:var(--base)"></b>Invested</span><span><b style="background:var(--grow)"></b>Value</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="band community" id="community">
+    <div class="wrap">
+      <a class="stat yt-link" href="https://www.youtube.com/channel/UCL_RDisfkOUcHnMEVQu__hA?sub_confirmation=1" rel="noopener">
+        <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 6l7 4-7 4z" fill="#fff"/></svg>
+        <span><strong id="st-yt">–</strong>YouTube subscribers</span>
+      </a>
+      <a class="stat" href="https://www.instagram.com/equitydecodedd/" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".4" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg>
+        <span><strong id="st-ig">–</strong>Instagram followers</span>
+      </a>
+      <a class="stat" href="#videos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff6a3d"/><path d="M9.5 7.5l7 4.5-7 4.5z" fill="#fff"/></svg>
+        <span><strong id="st-vids">–</strong>free videos</span>
+      </a>
     </div>
   </section>
 
@@ -905,6 +930,16 @@ document.addEventListener('click', e => {
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('vmodal').hidden) closeVid(); });
 renderVids();
 fetch('videos.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.videos && d.videos.length) { VIDS = d; renderVids(); } }).catch(() => {});
+
+
+/* ---------- community stats (stats.json is refreshed automatically every day) ---------- */
+const compact = n => n >= 1e6 ? (n/1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? (n/1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K' : n.toLocaleString('en-IN');
+fetch('stats.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d) return;
+  if (d.youtube_subscribers) T('st-yt', compact(d.youtube_subscribers));
+  if (d.instagram_followers) T('st-ig', compact(d.instagram_followers)); else T('st-ig', 'Follow');
+  if (d.youtube_videos) T('st-vids', d.youtube_videos + '+');
+}).catch(() => {});
 
 /* ---------- routing ---------- */
 const views = [...document.querySelectorAll('[data-view]')];

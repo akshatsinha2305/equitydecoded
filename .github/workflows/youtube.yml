@@ -1,4 +1,4 @@
-name: Update YouTube videos
+name: Update YouTube videos and follower counts
 on:
   schedule:
     - cron: "0 */3 * * *"   # every 3 hours
@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/youtube.yml"
       - "scripts/update-videos.py"
+      - "scripts/update-stats.py"
 permissions:
   contents: write
 jobs:
@@ -15,12 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/update-videos.py
+      - run: python3 scripts/update-stats.py
+        continue-on-error: true
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain videos.json)" ]; then
+          if [ -n "$(git status --porcelain videos.json stats.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add videos.json
-            git commit -m "Update YouTube videos"
+            git add videos.json stats.json
+            git commit -m "Update YouTube videos and follower counts"
             git push
           fi
