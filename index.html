@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EquityDecoded</title>
+<meta name="claude:search" content="EquityDecoded is a personal finance website for Indian investors with free calculators for SIP and step-up SIP, lump sum, income tax (old vs new regime), capital gains, HRA, GST, TDS on salary and home loan EMI with prepayment. It also has a books and ebooks store, blog, about and contact pages. Deep green and white design with coral accents, in the style of a finance creator site.">
+<meta name="description" content="Free SIP, lump sum, income tax, capital gains, HRA, GST, TDS and home loan EMI calculators for Indian investors, plus books and ebooks by EquityDecoded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3ee,#0b1512);--card:light-dark(#fff,#13211d);--ink:light-dark(#0f1a17,#e8efea);
+--muted:light-dark(#56635e,#9cada6);--line:light-dark(#e1e0d8,#243530);--soft:light-dark(#ecebe4,#1a2a25);
+--deep:light-dark(#0b2e26,#071d18);--deep2:light-dark(#11413a,#0f2c25);--on:#eef5f0;
+--acc:#ff6a3d;--acc-ink:#fff;--grow:light-dark(#178a5c,#3ccf8e);--base:light-dark(#b9c7c1,#4d625a);--int:light-dark(#ffb59e,#c2573a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-acc{background:var(--acc);color:var(--acc-ink)}
+.btn-acc:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* header */
+header{background:var(--deep);color:var(--on);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;gap:20px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em;margin-right:auto}
+.logo b{color:var(--acc);font-weight:800}
+.links{display:flex;gap:4px;align-items:center}
+.links a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600;font-size:15px;opacity:.88}
+.links a:hover,.links a.on{opacity:1;background:rgba(255,255,255,.08)}
+.menu-btn{display:none;background:transparent;color:var(--on);padding:10px}
+@media(max-width:900px){
+.menu-btn{display:inline-flex}
+.links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--deep);flex-direction:column;align-items:stretch;padding:8px 16px 18px;border-top:1px solid rgba(255,255,255,.1)}
+.links.open{display:flex}
+.links a{padding:14px 12px}
+}
+
+/* hero */
+.hero{background:var(--deep);color:var(--on);padding:56px 0 72px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero p.lead{font-size:19px;opacity:.85;max-width:34em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px}
+.hero .facts div{font-size:14px;opacity:.8}
+.hero .facts strong{display:block;font-size:26px;opacity:1;color:#fff}
+.hero-card{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.hero-card .big{font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:-.02em;color:var(--grow)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding:36px 0 48px}}
+
+/* sections */
+section.band{padding:64px 0}
+.band.alt{background:var(--soft)}
+.band.dark{background:var(--deep2);color:var(--on)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:26px}
+.head p{margin:0;max-width:40em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--acc)}
+.tile svg{width:42px;height:42px;margin-bottom:8px}
+.tile p{margin:0;color:var(--muted);font-size:15px}
+.tile .go{margin-top:auto;padding-top:10px;font-weight:700;color:var(--acc);font-size:15px}
+
+/* calculator pages */
+.page-top{background:var(--deep);color:var(--on);padding:40px 0 34px}
+.page-top p{opacity:.82;max-width:46em;margin:0;font-size:17px}
+.crumbs{font-size:14px;opacity:.75;margin-bottom:10px}
+.crumbs a{text-decoration:none}
+.calc{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;padding-block:28px 64px;align-items:start}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.f{margin-bottom:20px}
+.f label,.lbl{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:8px}
+.in{display:flex;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
+.in:focus-within{border-color:var(--acc)}
+.in span{color:var(--muted);font-weight:600}
+.in input,.in select{border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:700;padding:11px 6px;width:100%;min-height:44px;outline:none}
+select{font:inherit;font-size:16px}
+.sel{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px;font-weight:600}
+input[type=date].sel{font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc);margin:10px 0 0;height:24px}
+.seg{display:flex;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;background:transparent;color:var(--ink);border-radius:9px;padding:9px 8px;min-height:40px;font-size:15px}
+.seg button.on{background:var(--deep);color:var(--on)}
+.res-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--bg);border-radius:14px;padding:14px 16px}
+.kpi span{font-size:14px;color:var(--muted);display:block}
+.kpi strong{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.02em;font-weight:800;display:block;overflow-wrap:anywhere}
+.kpi.hl{background:var(--deep);color:var(--on)}
+.kpi.hl span{color:var(--on);opacity:.75}
+.kpi.hl strong{color:#7ff0b8}
+.split{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line);margin:6px 0 8px}
+.split i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.chart{width:100%;height:240px;display:block;margin:18px 0 6px}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+.note p{margin:0 0 .5em}
+.verdict{background:var(--acc);color:#fff;border-radius:14px;padding:14px 18px;font-weight:700;font-size:17px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:600}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.cmp .kpi.win{outline:2.5px solid var(--grow)}
+.bars .row{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--muted);margin:5px 0}
+.bars .bar{display:flex;height:16px;border-radius:5px;overflow:hidden;background:var(--line)}
+.bars .bar i{display:block;height:100%}
+.calc-nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}
+.calc-nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.22);color:var(--on)}
+.calc-nav a.on{background:var(--acc);border-color:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+/* books */
+.books{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.book{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.cover{aspect-ratio:3/4;border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
+.cover .t{font-size:24px;font-weight:800;line-height:1.05;letter-spacing:-.02em;position:relative}
+.cover .a{font-size:13px;font-weight:600;opacity:.85;position:relative}
+.cover svg{position:absolute;inset:auto 0 0 0;width:100%;height:55%;opacity:.35}
+.book .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;gap:10px}
+.price{font-size:20px;font-weight:800}
+.price s{font-size:14px;color:var(--muted);font-weight:500;margin-left:4px}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--soft);border-radius:99px;padding:3px 10px;margin-bottom:6px}
+
+/* blog */
+.posts{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.post .art{height:150px;display:flex;align-items:end;padding:16px}
+.post .body{padding:18px}
+.post .body p{color:var(--muted);font-size:15px;margin:0}
+
+/* newsletter, forms */
+.news{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:800px){.news{grid-template-columns:minmax(0,1fr)}}
+.subscribe{display:flex;gap:10px;flex-wrap:wrap}
+.subscribe input{flex:1 1 220px;font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:0;min-height:48px}
+.msg{margin-top:12px;font-weight:600;min-height:1.5em}
+.form .f input,.form .f textarea{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.form textarea{min-height:130px;resize:vertical}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+.portrait{aspect-ratio:4/5;border-radius:22px;background:var(--deep2);display:flex;align-items:center;justify-content:center;color:var(--on);font-weight:700;text-align:center;padding:20px}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.socials a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 16px;text-decoration:none;font-weight:600;font-size:15px}
+.sample{font-size:13px;color:var(--muted);margin-top:14px}
+
+footer{background:var(--deep);color:var(--on);padding:48px 0 30px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:800px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer h4{margin:0 0 10px;font-size:15px}
+footer a{display:block;text-decoration:none;opacity:.78;padding:4px 0}
+footer a:hover{opacity:1}
+footer .disc{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:18px;font-size:13px;opacity:.7}
+
+[data-view]{display:none}[data-view].show{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.cmp{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="EquityDecoded home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#ff6a3d"/><rect x="7" y="18" width="5" height="9" rx="1.5" fill="#fff"/><rect x="14.5" y="13" width="5" height="14" rx="1.5" fill="#fff"/><rect x="22" y="7" width="5" height="20" rx="1.5" fill="#fff"/></svg>
+      <span>Equity<b>Decoded</b></span>
+    </a>
+    <nav class="links" id="links">
+      <a href="#calculators" data-nav="calc">Calculators</a>
+      <a href="#books" data-nav="books">Books</a>
+      <a href="#blog" data-nav="blog">Blog</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <a href="#newsletter" class="btn btn-acc" style="margin-left:8px;opacity:1">Free newsletter</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div data-view="home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Investing and tax, explained in plain words for every Indian.</h1>
+        <p class="lead">Free calculators, books and guides that turn SIPs, tax regimes and home loans into numbers you can actually plan with. Built for first-time investors and seasoned ones alike.</p>
+        <div class="cta">
+          <a class="btn btn-acc" href="#calculators">Explore calculators</a>
+          <a class="btn btn-ghost" href="#books">Read the books</a>
+        </div>
+        <div class="facts">
+          <div><strong>8</strong>free calculators</div>
+          <div><strong>FY 2026-27</strong>tax rules</div>
+          <div><strong>₹0</strong>no sign-up needed</div>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Quick SIP calculator">
+        <div class="lbl"><span>Quick SIP check</span><a href="#sip" class="small" style="color:var(--acc);font-weight:700;text-decoration:none">Full calculator</a></div>
+        <div class="f">
+          <label for="h-amt"><span>Monthly SIP</span><span id="h-amt-v"></span></label>
+          <input type="range" id="h-amt" min="500" max="100000" step="500" value="10000">
+        </div>
+        <div class="f">
+          <label for="h-yrs"><span>For how many years</span><span id="h-yrs-v"></span></label>
+          <input type="range" id="h-yrs" min="1" max="40" step="1" value="20">
+        </div>
+        <div class="muted small">At 12% a year, your SIP could grow to</div>
+        <div class="big" id="h-out"></div>
+        <svg class="chart" id="h-chart" style="height:170px" role="img" aria-label="SIP growth chart"></svg>
+        <div class="legend"><span><b style="background:var(--base)"></b>Invested</span><span><b style="background:var(--grow)"></b>Value</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><div><h2>Calculators that do the maths for you</h2><p class="muted">Updated for FY 2026-27. Every result shows how it was worked out.</p></div><a class="btn btn-ghost" href="#calculators">See all</a></div>
+      <div class="grid" id="homeTiles"></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="head"><div><h2>From the bookshelf</h2><p class="muted">Books and ebooks that take you from your first SIP to a full financial plan.</p></div><a class="btn btn-ghost" href="#books">Visit the store</a></div>
+      <div class="books" id="homeBooks"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><div><h2>Latest from the blog</h2></div><a class="btn btn-ghost" href="#blog">All articles</a></div>
+      <div class="posts" id="homePosts"></div>
+    </div>
+  </section>
+</div>
+
+<!-- CALCULATORS INDEX -->
+<div data-view="calculators">
+  <div class="page-top"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / Calculators</div><h1>Financial calculators</h1><p>Plan investments, compare tax regimes and see the true cost of a loan. Updated for FY 2026-27 (AY 2027-28).</p></div></div>
+  <section class="band"><div class="wrap"><div class="grid" id="allTiles"></div></div></section>
+</div>
+
+<!-- calculator views are injected here -->
+<div id="calcViews"></div>
+
+<!-- BOOKS -->
+<div data-view="books">
+  <div class="page-top"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / Books</div><h1>Books and ebooks</h1><p>Practical guides written for Indian investors. Instant download after purchase, readable on phone, tablet or Kindle.</p></div></div>
+  <section class="band"><div class="wrap"><div class="books" id="allBooks"></div><p class="sample">Sample titles and prices shown. Your real books, covers and payment links go here.</p></div></section>
+</div>
+
+<!-- BLOG -->
+<div data-view="blog">
+  <div class="page-top"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / Blog</div><h1>Articles and guides</h1><p>Clear explainers on mutual funds, stocks, tax and personal finance.</p></div></div>
+  <section class="band"><div class="wrap"><div class="posts" id="allPosts"></div><p class="sample">Sample article titles shown.</p></div></section>
+</div>
+
+<!-- ABOUT -->
+<div data-view="about">
+  <div class="page-top"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / About</div><h1>About EquityDecoded</h1><p>Making markets, money and tax simple for every Indian investor.</p></div></div>
+  <section class="band"><div class="wrap about">
+    <div class="portrait">Your photo goes here</div>
+    <div>
+      <h2>Hi, we're Vipul and Akshat.</h2>
+      <p>EquityDecoded started with one idea: most people don't avoid investing because it is hard, they avoid it because nobody explains it simply. Here we break down mutual funds, stocks, tax and loans into steps you can act on today.</p>
+      <p>Everything on this site is free to use. The calculators follow current Indian tax rules, and the books go deeper for those who want a complete plan.</p>
+      <h3 style="margin-top:28px">What you'll find here</h3>
+      <p class="muted">Calculators for every money decision, ebooks that build a full financial plan, and weekly articles and videos on markets and personal finance.</p>
+      <div class="socials">
+        <a href="https://www.youtube.com/" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/" rel="noopener">Instagram</a>
+        <a href="https://x.com/" rel="noopener">X</a>
+        <a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a>
+        <a href="https://telegram.org/" rel="noopener">Telegram</a>
+      </div>
+      <p class="sample">Placeholder bio and social links. Send your own and they'll replace these.</p>
+    </div>
+  </div></section>
+</div>
+
+<!-- CONTACT -->
+<div data-view="contact">
+  <div class="page-top"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / Contact</div><h1>Get in touch</h1><p>Questions about a book, collaborations or speaking? Write to us.</p></div></div>
+  <section class="band"><div class="wrap calc" style="padding-block:0">
+    <form class="panel form" id="contactForm">
+      <div class="f"><label for="c-name">Your name</label><input id="c-name" required autocomplete="name"></div>
+      <div class="f"><label for="c-email">Email</label><input id="c-email" type="email" required autocomplete="email"></div>
+      <div class="f"><label for="c-topic">Topic</label><select id="c-topic" class="sel"><option>Question about a book</option><option>Brand collaboration</option><option>Speaking or workshop</option><option>Something else</option></select></div>
+      <div class="f"><label for="c-msg">Message</label><textarea id="c-msg" required></textarea></div>
+      <button class="btn btn-acc" type="submit">Send message</button>
+      <div class="msg" id="contactMsg" role="status"></div>
+    </form>
+    <div class="panel">
+      <h3>Other ways to reach us</h3>
+      <p class="muted">Email: hello@equitydecoded.in</p>
+      <p class="muted">For brand partnerships, please mention your company and timeline.</p>
+      <p class="muted">We read every message and usually reply within two working days.</p>
+      <p class="sample">Placeholder email address shown.</p>
+    </div>
+  </div></section>
+</div>
+
+<!-- NEWSLETTER (shared band) -->
+<section class="band dark" id="newsletter">
+  <div class="wrap news">
+    <div>
+      <h2>One email a week. Zero jargon.</h2>
+      <p style="opacity:.82;font-size:17px">Market moves explained, a tax tip you can use, and early access to new books. Join readers who want to get better with money.</p>
+    </div>
+    <form id="newsForm">
+      <div class="subscribe">
+        <input id="n-email" type="email" placeholder="you@example.com" aria-label="Email address" required autocomplete="email">
+        <button class="btn btn-acc" type="submit">Subscribe</button>
+      </div>
+      <div class="msg" id="newsMsg" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo" style="margin-bottom:10px"><span>Equity<b>Decoded</b></span></div>
+        <p style="opacity:.75;max-width:26em">Simple, honest money education for Indian investors.</p>
+      </div>
+      <div><h4>Invest</h4><a href="#sip">SIP calculator</a><a href="#lumpsum">Lump sum</a><a href="#capital-gains">Capital gains</a></div>
+      <div><h4>Tax &amp; loans</h4><a href="#income-tax">Income tax</a><a href="#hra">HRA</a><a href="#tds">TDS on salary</a><a href="#gst">GST</a><a href="#emi">Home loan EMI</a></div>
+      <div><h4>EquityDecoded</h4><a href="#books">Books</a><a href="#blog">Blog</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    </div>
+    <div class="disc">
+      <p>Disclaimer: Content and calculators on this website are for education only and are not investment, tax or legal advice. Returns are assumptions, not guarantees. Mutual fund investments are subject to market risks; read all scheme-related documents carefully. Please consult a SEBI-registered adviser or a chartered accountant before acting.</p>
+      <p>© <span id="yr"></span> EquityDecoded. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const short = n => { const a = Math.abs(n), s = n < 0 ? '-' : ''; return a >= 1e7 ? s + '₹' + (a/1e7).toFixed(2) + ' Cr' : a >= 1e5 ? s + '₹' + (a/1e5).toFixed(2) + ' L' : s + inr(a); };
+const axis = n => n >= 1e7 ? (n/1e7).toFixed(n >= 1e8 ? 0 : 1) + 'Cr' : n >= 1e5 ? (n/1e5).toFixed(n >= 1e6 ? 0 : 1) + 'L' : n >= 1e3 ? Math.round(n/1e3) + 'k' : Math.round(n) + '';
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('yr').textContent = new Date().getFullYear();
+
+/* ---------- icons ---------- */
+const ic = {
+  sip:'<svg viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="#e3f6ec"/><path d="M10 30l7-7 5 4 10-12" stroke="#178a5c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 15h5v5" stroke="#178a5c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  lump:'<svg viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="#fff1d6"/><circle cx="21" cy="21" r="9" fill="none" stroke="#c98500" stroke-width="3"/><path d="M21 16v10M18 19h6" stroke="#c98500" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  tax:'<svg viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="#ffe4da"/><rect x="12" y="9" width="18" height="24" rx="3" fill="none" stroke="#e0502a" stroke-width="2.8"/><path d="M16 16h10M16 21h10M16 26h6" stroke="#e0502a" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  cg:'<svg viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="#e6ecff"/><path d="M11 31V19M18 31V13M25 31V22M32 31V10" stroke="#3b5bdb" stroke-width="3.4" stroke-linecap="round"/></svg>',
+  hra:'<svg viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="#f1e6ff"/><path d="M10 21l11-9 11 9M14 18v13h14V18" stroke="#7b3fd0" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+  gst:'<svg viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="#dff3f6"/><path d="M13 29L29 13" stroke="#0f7c8c" stroke-width="3" stroke-linecap="round"/><circle cx="15" cy="15" r="3.2" fill="none" stroke="#0f7c8c" stroke-width="2.6"/><circle cx="27" cy="27" r="3.2" fill="none" stroke="#0f7c8c" stroke-width="2.6"/></svg>',
+  tds:'<svg viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="#ffe8ef"/><rect x="9" y="13" width="24" height="16" rx="3" fill="none" stroke="#c2255c" stroke-width="2.8"/><path d="M9 18h24" stroke="#c2255c" stroke-width="2.8"/><path d="M14 24h6" stroke="#c2255c" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  emi:'<svg viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="#e8f0e2"/><path d="M11 20l10-8 10 8v11H11z" fill="none" stroke="#4d7c0f" stroke-width="2.8" stroke-linejoin="round"/><path d="M18 31v-6h6v6" stroke="#4d7c0f" stroke-width="2.6" fill="none"/></svg>'
+};
+
+const CALCS = [
+  {id:'sip', icon:'sip', name:'SIP calculator', blurb:'See what a monthly SIP grows into, with optional yearly step-up.'},
+  {id:'lumpsum', icon:'lump', name:'Lump sum calculator', blurb:'Project the future value of a one-time investment.'},
+  {id:'income-tax', icon:'tax', name:'Income tax calculator', blurb:'Old vs new regime for FY 2026-27, side by side.'},
+  {id:'capital-gains', icon:'cg', name:'Capital gains tax', blurb:'LTCG and STCG on shares, mutual funds, property and gold.'},
+  {id:'emi', icon:'emi', name:'Home loan EMI', blurb:'EMI, total interest, amortization and the effect of prepaying.'},
+  {id:'hra', icon:'hra', name:'HRA exemption', blurb:'How much of your house rent allowance is tax free.'},
+  {id:'tds', icon:'tds', name:'TDS on salary', blurb:'Estimate the tax your employer will deduct each month.'},
+  {id:'gst', icon:'gst', name:'GST calculator', blurb:'Add or remove GST at the current rates, with CGST and SGST split.'}
+];
+const tile = c => `<a class="tile" href="#${c.id}">${ic[c.icon]}<h3>${c.name}</h3><p>${c.blurb}</p><span class="go">Calculate →</span></a>`;
+$('homeTiles').innerHTML = CALCS.map(tile).join('');
+$('allTiles').innerHTML = CALCS.map(tile).join('');
+
+/* ---------- books & posts (sample data) ---------- */
+const BOOKS = [
+  {t:'Your First SIP', s:'A beginner\'s guide to mutual funds', price:0, mrp:0, c1:'#0b2e26', c2:'#178a5c', tag:'Free ebook'},
+  {t:'Tax Decoded 2026', s:'Old vs new regime, deductions and smart planning', price:299, mrp:499, c1:'#ff6a3d', c2:'#b8381a', tag:'Ebook'},
+  {t:'Stocks Without Fear', s:'Reading balance sheets and picking quality businesses', price:449, mrp:699, c1:'#1d3a8a', c2:'#3b5bdb', tag:'Ebook + paperback'},
+  {t:'The ₹1 Crore Plan', s:'Goal planning for retirement, home and family', price:399, mrp:599, c1:'#5b2a86', c2:'#9b5de5', tag:'Ebook'}
+];
+const book = b => `<div class="book">
+  <div class="cover" style="background:linear-gradient(150deg,${b.c1},${b.c2})">
+    <svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 L30 70 L55 78 L90 45 L120 55 L160 20 L200 8 L200 100 L0 100Z" fill="#fff"/></svg>
+    <div class="t">${esc(b.t)}</div><div class="a">EquityDecoded</div>
+  </div>
+  <span class="tag">${esc(b.tag)}</span>
+  <h3 style="margin-bottom:4px">${esc(b.t)}</h3>
+  <p class="muted" style="font-size:15px;margin:0">${esc(b.s)}</p>
+  <div class="meta">
+    <div class="price">${b.price ? inr(b.price) + '<s>' + inr(b.mrp) + '</s>' : 'Free'}</div>
+    <button class="btn btn-acc buy" data-t="${esc(b.t)}" data-free="${b.price ? 0 : 1}">${b.price ? 'Buy now' : 'Download'}</button>
+  </div>
+</div>`;
+$('homeBooks').innerHTML = BOOKS.slice(0,4).map(book).join('');
+$('allBooks').innerHTML = BOOKS.map(book).join('');
+
+const POSTS = [
+  {t:'Old vs new tax regime: which one should you pick in 2026?', d:'A simple rule of thumb based on how much you claim in deductions.', cat:'Tax', c:'#ff6a3d'},
+  {t:'Step-up SIP: the small change that can double your corpus', d:'Why raising your SIP by 10% each year matters more than chasing returns.', cat:'Mutual funds', c:'#178a5c'},
+  {t:'Should you prepay your home loan or invest the money?', d:'We run the numbers for a ₹50 lakh loan both ways.', cat:'Loans', c:'#3b5bdb'},
+  {t:'LTCG at 12.5%: how equity taxation works now', d:'Holding periods, the ₹1.25 lakh exemption and tax harvesting.', cat:'Tax', c:'#9b5de5'},
+  {t:'Index funds vs active funds for beginners', d:'Costs, consistency and what the data says over ten years.', cat:'Mutual funds', c:'#0f7c8c'},
+  {t:'Building an emergency fund in 6 months', d:'How much you need and where to park it.', cat:'Basics', c:'#c98500'}
+];
+const post = p => `<a class="post" href="#blog"><div class="art" style="background:${p.c}"><span class="tag" style="background:rgba(255,255,255,.92);color:#111;margin:0">${esc(p.cat)}</span></div><div class="body"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></a>`;
+$('homePosts').innerHTML = POSTS.slice(0,3).map(post).join('');
+$('allPosts').innerHTML = POSTS.map(post).join('');
+
+/* ---------- shared UI builders ---------- */
+const field = (id, label, min, max, step, val, pre = '₹', suf = '') => `<div class="f">
+  <label for="${id}"><span>${label}</span></label>
+  <div class="in">${pre ? `<span>${pre}</span>` : ''}<input id="${id}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${step}" value="${val}">${suf ? `<span>${suf}</span>` : ''}</div>
+  <input type="range" id="${id}-r" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}">
+</div>`;
+const plain = (id, label, val, hint = '') => `<div class="f"><label for="${id}"><span>${label}</span><span class="muted small">${hint}</span></label><div class="in"><span>₹</span><input id="${id}" type="number" inputmode="decimal" min="0" step="1000" value="${val}"></div></div>`;
+const select = (id, label, opts) => `<div class="f"><label for="${id}">${label}</label><select id="${id}" class="sel">${opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;
+const kpi = (id, label, hl) => `<div class="kpi${hl ? ' hl' : ''}"><span>${label}</span><strong id="${id}">–</strong></div>`;
+const navStrip = id => `<nav class="calc-nav" aria-label="Calculators">${CALCS.map(c => `<a href="#${c.id}" class="${c.id === id ? 'on' : ''}">${c.name.replace(' calculator','')}</a>`).join('')}</nav>`;
+const view = (c, intro, inputs, results, notes) => `<div data-view="${c.id}">
+  <div class="page-top"><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / <a href="#calculators">Calculators</a> / ${c.name}</div><h1>${c.name}</h1><p>${intro}</p>${navStrip(c.id)}</div></div>
+  <div class="wrap calc"><div class="panel">${inputs}</div><div class="panel" aria-live="polite">${results}<div class="note">${notes}</div></div></div>
+</div>`;
+const C = Object.fromEntries(CALCS.map(c => [c.id, c]));
+
+/* ---------- SVG area chart ---------- */
+const charts = new Set();
+function areaChart(svg, labels, series) {
+  svg._draw = () => {
+    const W = svg.clientWidth || 600, H = svg.clientHeight || 240, L = 46, R = 10, T = 10, B = 26;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const max = Math.max(1, ...series.flatMap(s => s.data)) * 1.05;
+    const n = labels.length, x = i => L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1)), y = v => T + (H - T - B) * (1 - v / max);
+    let g = '';
+    for (let k = 0; k <= 4; k++) { const v = max * k / 4, yy = y(v); g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${axis(v)}</text>`; }
+    const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - L) / 46))));
+    labels.forEach((l, i) => { if (i % every === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--muted)">${l}</text>`; });
+    series.forEach(s => {
+      const pts = s.data.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+      g += `<polygon points="${x(0)},${y(0)} ${pts} ${x(n - 1)},${y(0)}" fill="${s.color}" opacity="${s.fill ?? .25}"/><polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    });
+    svg.innerHTML = g;
+  };
+  charts.add(svg); svg._draw();
+}
+const ro = new ResizeObserver(entries => entries.forEach(e => e.target._draw && e.target._draw()));
+
+/* ---------- tax engine (FY 2026-27) ---------- */
+const NEW_SLABS = [[4e5,0],[8e5,.05],[12e5,.10],[16e5,.15],[20e5,.20],[24e5,.25],[Infinity,.30]];
+const oldSlabs = age => { const b = age === 'super' ? 5e5 : age === 'senior' ? 3e5 : 2.5e5; return [[b,0],[5e5,.05],[10e5,.20],[Infinity,.30]].filter((s, i, a) => i === 0 || s[0] > a[0][0]); };
+function slabTax(inc, slabs) { let t = 0, prev = 0; for (const [lim, r] of slabs) { if (inc > prev) t += (Math.min(inc, lim) - prev) * r; prev = lim; } return t; }
+function surcharge(tax, inc, regime) { const r = inc > 5e7 ? (regime === 'new' ? .25 : .37) : inc > 2e7 ? .25 : inc > 1e7 ? .15 : inc > 5e6 ? .10 : 0; return tax * r; }
+function taxNew(salary, other) {
+  const sd = Math.min(salary, 75000), taxable = Math.max(0, salary + other - sd);
+  let t = slabTax(taxable, NEW_SLABS), rebate = 0;
+  if (taxable <= 12e5) { rebate = t; t = 0; } else if (t > taxable - 12e5) { rebate = t - (taxable - 12e5); t = taxable - 12e5; }
+  const sc = surcharge(t, taxable, 'new'), cess = (t + sc) * .04;
+  return {sd, ded:0, taxable, base: t + rebate, rebate, sc, cess, total: t + sc + cess};
+}
+function taxOld(salary, other, ded, age) {
+  const sd = Math.min(salary, 50000), taxable = Math.max(0, salary + other - sd - ded);
+  let t = slabTax(taxable, oldSlabs(age)), rebate = 0;
+  if (taxable <= 5e5) { rebate = Math.min(t, 12500); t -= rebate; }
+  const sc = surcharge(t, taxable, 'old'), cess = (t + sc) * .04;
+  return {sd, ded, taxable, base: t + rebate, rebate, sc, cess, total: t + sc + cess};
+}
+
+/* ---------- build calculator views ---------- */
+const V = [];
+V.push(view(C.sip, 'Find out how much wealth a monthly SIP can build. Add a yearly step-up to see the effect of raising your SIP as your income grows.',
+  field('sip-amt','Monthly investment',500,200000,500,10000) + field('sip-rate','Expected return (yearly)',1,30,0.5,12,'','%') + field('sip-yrs','Time period',1,40,1,15,'','yrs') + field('sip-step','Annual step-up',0,50,1,10,'','%'),
+  `<div class="res-top">${kpi('sip-inv','Total invested')}${kpi('sip-gain','Estimated returns')}${kpi('sip-val','Future value',1)}</div>
+   <div class="split"><i id="sip-b1" style="background:var(--base)"></i><i id="sip-b2" style="background:var(--grow)"></i></div>
+   <div class="legend"><span><b style="background:var(--base)"></b>Invested</span><span><b style="background:var(--grow)"></b>Returns</span></div>
+   <svg class="chart" id="sip-chart" role="img" aria-label="SIP growth by year"></svg>
+   <p id="sip-extra" class="muted" style="margin:6px 0 0"></p>
+   <details><summary>Year-by-year breakdown</summary><div class="scroll"><table><thead><tr><th>Year</th><th>Monthly SIP</th><th>Invested</th><th>Value</th></tr></thead><tbody id="sip-tb"></tbody></table></div></details>`,
+  `<p>Assumes each SIP is invested at the start of the month and returns compound monthly at the rate you choose. Step-up raises the SIP once every 12 months.</p><p>Mutual fund returns are not guaranteed. Equity funds held over 12 months are taxed at 12.5% on gains above ₹1.25 lakh a year.</p>`));
+
+V.push(view(C.lumpsum, 'See what a one-time investment could become, and what that is worth in today\'s money after inflation.',
+  field('ls-amt','Total investment',1000,10000000,1000,100000) + field('ls-rate','Expected return (yearly)',1,30,0.5,12,'','%') + field('ls-yrs','Time period',1,40,1,10,'','yrs') + field('ls-inf','Inflation (for today\'s value)',0,12,0.5,6,'','%'),
+  `<div class="res-top">${kpi('ls-inv','Invested')}${kpi('ls-gain','Estimated returns')}${kpi('ls-val','Future value',1)}</div>
+   <div class="split"><i id="ls-b1" style="background:var(--base)"></i><i id="ls-b2" style="background:var(--grow)"></i></div>
+   <div class="legend"><span><b style="background:var(--base)"></b>Invested</span><span><b style="background:var(--grow)"></b>Returns</span></div>
+   <svg class="chart" id="ls-chart" role="img" aria-label="Lump sum growth by year"></svg>
+   <p id="ls-real" class="muted" style="margin:6px 0 0"></p>
+   <details><summary>Year-by-year breakdown</summary><div class="scroll"><table><thead><tr><th>Year</th><th>Value</th><th>Gain so far</th></tr></thead><tbody id="ls-tb"></tbody></table></div></details>`,
+  `<p>Future value = amount × (1 + return)<sup>years</sup>, compounded yearly.</p>`));
+
+V.push(view(C['income-tax'], 'Compare the old and new tax regimes for FY 2026-27 (AY 2027-28) and see which one leaves more money in your pocket. Slabs are unchanged from last year after Budget 2026.',
+  select('tx-age','Your age',[['normal','Below 60'],['senior','60 to 79'],['super','80 and above']]) +
+  plain('tx-sal','Gross salary (yearly)',1800000) + plain('tx-oth','Other income','0','interest, rent, etc.') +
+  `<div class="lbl" style="margin:26px 0 6px">Deductions <span class="muted small">old regime only</span></div>` +
+  plain('tx-80c','80C (PPF, ELSS, EPF, LIC)',150000,'max 1.5 L') + plain('tx-80d','80D health insurance',25000,'max 1 L') +
+  plain('tx-hra','HRA exemption',0,'use HRA calculator') + plain('tx-24b','Home loan interest',0,'max 2 L') + plain('tx-nps','NPS 80CCD(1B)',0,'max 50k') + plain('tx-od','Other deductions',0),
+  `<div class="verdict" id="tx-verdict"></div>
+   <div class="cmp">${kpi('tx-new','New regime tax')}${kpi('tx-old','Old regime tax')}</div>
+   <div class="scroll"><table><thead><tr><th></th><th>New regime</th><th>Old regime</th></tr></thead><tbody id="tx-tb"></tbody></table></div>
+   <h3 style="margin-top:24px">How the new regime slabs apply to you</h3><div class="bars" id="tx-slabs"></div>`,
+  `<p>New regime: standard deduction ₹75,000; no tax up to ₹12 lakh taxable income thanks to the 87A rebate (with marginal relief just above it). Slabs: 0 to 4 L nil, 4 to 8 L 5%, 8 to 12 L 10%, 12 to 16 L 15%, 16 to 20 L 20%, 20 to 24 L 25%, above 24 L 30%.</p><p>Old regime: standard deduction ₹50,000; rebate up to ₹12,500 if taxable income is ₹5 lakh or less. Health and education cess of 4% applies to both. Surcharge is included above ₹50 lakh, without surcharge marginal relief. Capital gains taxed at special rates are not included here.</p>`));
+
+V.push(view(C['capital-gains'], 'Work out the tax on selling shares, mutual funds, property or gold, using the rates for sales on or after 23 July 2024.',
+  select('cg-type','What did you sell?',[['equity','Listed shares or equity mutual funds'],['debt','Debt mutual funds (bought after Mar 2023)'],['property','Property or land'],['gold','Gold, silver, unlisted shares, other assets']]) +
+  `<div class="two"><div class="f"><label for="cg-buy">Purchase date</label><input id="cg-buy" type="date" class="sel" value="2023-06-15"></div><div class="f"><label for="cg-sell">Sale date</label><input id="cg-sell" type="date" class="sel"></div></div>` +
+  plain('cg-bv','Purchase cost',500000) + plain('cg-sv','Sale value',900000) + plain('cg-exp','Brokerage, improvement and transfer costs',0) +
+  select('cg-slab','Your income tax slab rate',[['0.30','30%'],['0.25','25%'],['0.20','20%'],['0.15','15%'],['0.10','10%'],['0.05','5%'],['0','0%']]) +
+  plain('cg-used','Equity LTCG already booked this year',0,'for the ₹1.25 L limit'),
+  `<div class="res-top">${kpi('cg-held','Holding period')}${kpi('cg-kind','Type of gain')}${kpi('cg-gain','Capital gain')}${kpi('cg-tax','Tax payable',1)}</div>
+   <div class="split"><i id="cg-b1" style="background:var(--base)"></i><i id="cg-b2" style="background:var(--grow)"></i><i id="cg-b3" style="background:var(--acc)"></i></div>
+   <div class="legend"><span><b style="background:var(--base)"></b>Cost</span><span><b style="background:var(--grow)"></b>Gain you keep</span><span><b style="background:var(--acc)"></b>Tax</span></div>
+   <div class="scroll" style="margin-top:18px"><table><tbody id="cg-tb"></tbody></table></div>`,
+  `<p>Listed equity and equity funds: long term after 12 months, taxed at 12.5% on gains above ₹1.25 lakh a year; short term at 20%. Debt funds bought on or after 1 April 2023 are taxed at your slab rate regardless of holding period.</p><p>Property, gold and other assets: long term after 24 months at 12.5% without indexation; short term at slab rate. For land or buildings bought before 23 July 2024, resident individuals may instead choose 20% with indexation if that is lower. Rates include 4% cess.</p>`));
+
+V.push(view(C.emi, 'Calculate your home loan EMI, see where every rupee goes, and find out how much a prepayment saves.',
+  field('emi-amt','Loan amount',100000,30000000,50000,5000000) + field('emi-rate','Interest rate (yearly)',5,15,0.05,8.5,'','%') + field('emi-yrs','Loan tenure',1,30,1,20,'','yrs') +
+  `<div class="lbl" style="margin:26px 0 6px">Prepayment <span class="muted small">optional</span></div>` +
+  plain('emi-extra','Extra every month',0) + plain('emi-once','One-time prepayment',0) +
+  `<div class="f"><label for="emi-onceY">One-time prepayment in year</label><div class="in"><input id="emi-onceY" type="number" min="1" max="30" step="1" value="3"></div></div>`,
+  `<div class="res-top">${kpi('emi-emi','Monthly EMI',1)}${kpi('emi-int','Total interest')}${kpi('emi-tot','Total payment')}</div>
+   <div class="split"><i id="emi-b1" style="background:var(--base)"></i><i id="emi-b2" style="background:var(--int)"></i></div>
+   <div class="legend"><span><b style="background:var(--base)"></b>Principal</span><span><b style="background:var(--int)"></b>Interest</span></div>
+   <p id="emi-save" class="verdict" style="margin-top:16px;display:none"></p>
+   <h3 style="margin-top:22px">Principal vs interest each year</h3><div class="bars" id="emi-bars"></div>
+   <details><summary>Amortization schedule</summary><div class="scroll"><table><thead><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Prepaid</th><th>Balance</th></tr></thead><tbody id="emi-tb"></tbody></table></div></details>`,
+  `<p>EMI = P × r × (1+r)<sup>n</sup> / ((1+r)<sup>n</sup> − 1), where r is the monthly rate and n the number of months. Prepayments here reduce the tenure and keep the EMI the same.</p><p>Under the old regime, up to ₹2 lakh of interest on a self-occupied home and ₹1.5 lakh of principal (within 80C) can be deducted.</p>`));
+
+V.push(view(C.hra, 'Find out how much of your house rent allowance is exempt from tax. HRA exemption is available only under the old regime.',
+  plain('hra-basic','Basic salary + DA (monthly)',50000) + plain('hra-recv','HRA received (monthly)',20000) + plain('hra-rent','Rent paid (monthly)',22000) +
+  select('hra-city','City you live in',[['50','Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad'],['40','Any other city']]),
+  `<div class="res-top">${kpi('hra-ex','Exempt HRA (yearly)',1)}${kpi('hra-tx','Taxable HRA (yearly)')}</div>
+   <div class="split"><i id="hra-b1" style="background:var(--grow)"></i><i id="hra-b2" style="background:var(--int)"></i></div>
+   <div class="legend"><span><b style="background:var(--grow)"></b>Exempt</span><span><b style="background:var(--int)"></b>Taxable</span></div>
+   <h3 style="margin-top:22px">Exemption is the lowest of these three</h3><div class="scroll"><table><tbody id="hra-tb"></tbody></table></div>`,
+  `<p>From 1 April 2026 the new Income-tax Rules give the 50% limit to eight cities: Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Everywhere else it is 40% of basic salary plus DA.</p><p>Landlord PAN is needed if rent is over ₹1 lakh a year. Copy the exempt amount into the income tax calculator to compare regimes.</p>`));
+
+V.push(view(C.tds, 'Estimate how much tax your employer will deduct from your salary each month, under the regime you have chosen.',
+  `<div class="f"><span class="lbl">Tax regime</span><div class="seg" id="tds-seg"><button type="button" data-v="new" class="on">New regime</button><button type="button" data-v="old">Old regime</button></div></div>` +
+  plain('tds-sal','Gross salary (yearly)',1500000) + plain('tds-ded','Deductions declared (old regime)',150000,'80C, 80D, HRA…') + plain('tds-oth','Other income declared to employer',0) +
+  `<div class="two"><div class="f"><label for="tds-mon">Months left in FY</label><div class="in"><input id="tds-mon" type="number" min="1" max="12" step="1" value="12"></div></div>` +
+  `<div class="f"><label for="tds-done">TDS already cut</label><div class="in"><span>₹</span><input id="tds-done" type="number" min="0" step="1000" value="0"></div></div></div>`,
+  `<div class="res-top">${kpi('tds-mo','Monthly TDS',1)}${kpi('tds-yr','Tax for the year')}${kpi('tds-take','Monthly in-hand (before PF)')}</div>
+   <div class="scroll"><table><tbody id="tds-tb"></tbody></table></div>`,
+  `<p>Employers deduct TDS on salary by estimating your tax for the whole year and spreading what is left over the remaining months. Deductions declared under the old regime need proof by the cut-off date your employer sets.</p><p>In-hand pay here is gross salary minus TDS only; your PF and professional tax will reduce it further.</p>`));
+
+V.push(view(C.gst, 'Add GST to a price or take it out of a GST-inclusive price, at the rates in force since 22 September 2025.',
+  `<div class="f"><span class="lbl">Price is</span><div class="seg" id="gst-seg"><button type="button" data-v="ex" class="on">Before GST (add GST)</button><button type="button" data-v="in">Including GST (remove)</button></div></div>` +
+  plain('gst-amt','Amount',10000) +
+  select('gst-rate','GST rate',[['18','18% (standard)'],['5','5% (essentials)'],['40','40% (luxury and sin goods)'],['3','3% (gold, silver)'],['0.25','0.25% (rough diamonds)'],['0','0% (exempt)']]) +
+  select('gst-sup','Type of supply',[['intra','Within the same state (CGST + SGST)'],['inter','To another state (IGST)']]),
+  `<div class="res-top">${kpi('gst-net','Price before GST')}${kpi('gst-tax','GST amount')}${kpi('gst-gross','Total price',1)}</div>
+   <div class="scroll"><table><tbody id="gst-tb"></tbody></table></div>`,
+  `<p>GST 2.0 (from 22 September 2025) moved most goods and services to two main rates, 5% and 18%, with 40% for luxury and sin goods. Check the HSN or SAC code of your item for its exact rate.</p>`));
+
+$('calcViews').innerHTML = V.join('');
+
+/* ---------- sync number + range ---------- */
+document.querySelectorAll('input[type=range][id$="-r"]').forEach(r => {
+  const n = $(r.id.slice(0, -2));
+  r.addEventListener('input', () => { n.value = r.value; n.dispatchEvent(new Event('calc', {bubbles:true})); });
+  n.addEventListener('input', () => { r.value = n.value; });
+});
+
+/* ---------- calculators ---------- */
+const pct = (a, b) => (b > 0 ? a / b * 100 : 0) + '%';
+const setSplit = (pre, parts) => { const t = parts.reduce((a, b) => a + Math.max(0, b), 0); parts.forEach((p, i) => $(pre + '-b' + (i + 1)).style.width = pct(Math.max(0, p), t)); };
+const rowsHTML = rows => rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+const T = (id, v) => $(id).textContent = v;
+
+function sipSeries(amt, rate, yrs, step) {
+  const r = rate / 1200; let v = 0, inv = 0, a = amt; const rows = [];
+  for (let m = 0; m < yrs * 12; m++) {
+    if (m && m % 12 === 0) a *= 1 + step / 100;
+    inv += a; v = (v + a) * (1 + r);
+    if (m % 12 === 11) rows.push({y: m / 12 + 1 | 0, a, inv, v});
+  }
+  return rows;
+}
+const F = {
+  sip() {
+    const amt = num('sip-amt'), rate = num('sip-rate'), yrs = Math.max(1, Math.round(num('sip-yrs'))), step = num('sip-step');
+    const rows = sipSeries(amt, rate, yrs, step), L = rows[rows.length - 1];
+    T('sip-inv', short(L.inv)); T('sip-gain', short(L.v - L.inv)); T('sip-val', short(L.v));
+    setSplit('sip', [L.inv, L.v - L.inv]);
+    areaChart($('sip-chart'), rows.map(r => 'Y' + r.y), [{data: rows.map(r => r.v), color:'var(--grow)'}, {data: rows.map(r => r.inv), color:'var(--base)', fill:.6}]);
+    if (step > 0) { const flat = sipSeries(amt, rate, yrs, 0).pop(); T('sip-extra', `Without the ${step}% step-up you would have ${short(flat.v)}. Stepping up adds ${short(L.v - flat.v)}.`); }
+    else T('sip-extra', `Try a 10% annual step-up to see how much more you could build.`);
+    $('sip-tb').innerHTML = rowsHTML(rows.map(r => [r.y, inr(r.a), inr(r.inv), inr(r.v)]));
+  },
+  lumpsum() {
+    const P = num('ls-amt'), r = num('ls-rate') / 100, n = Math.max(1, Math.round(num('ls-yrs'))), inf = num('ls-inf') / 100;
+    const rows = []; for (let y = 0; y <= n; y++) rows.push({y, v: P * (1 + r) ** y});
+    const fv = rows[n].v;
+    T('ls-inv', short(P)); T('ls-gain', short(fv - P)); T('ls-val', short(fv));
+    setSplit('ls', [P, fv - P]);
+    areaChart($('ls-chart'), rows.map(x => 'Y' + x.y), [{data: rows.map(x => x.v), color:'var(--grow)'}, {data: rows.map(() => P), color:'var(--base)', fill:.6}]);
+    T('ls-real', `In today's money, at ${num('ls-inf')}% inflation, ${short(fv)} is worth about ${short(fv / (1 + inf) ** n)}.`);
+    $('ls-tb').innerHTML = rowsHTML(rows.slice(1).map(x => [x.y, inr(x.v), inr(x.v - P)]));
+  },
+  'income-tax'() {
+    const sal = num('tx-sal'), oth = num('tx-oth'), age = $('tx-age').value;
+    const ded = Math.min(num('tx-80c'), 150000) + Math.min(num('tx-80d'), 100000) + num('tx-hra') + Math.min(num('tx-24b'), 200000) + Math.min(num('tx-nps'), 50000) + num('tx-od');
+    const n = taxNew(sal, oth), o = taxOld(sal, oth, ded, age);
+    T('tx-new', inr(n.total)); T('tx-old', inr(o.total));
+    $('tx-new').parentElement.classList.toggle('win', n.total <= o.total);
+    $('tx-old').parentElement.classList.toggle('win', o.total < n.total);
+    const d = Math.abs(n.total - o.total);
+    T('tx-verdict', d < 1 ? 'Both regimes cost the same for you.' : (n.total < o.total ? `New regime saves you ${inr(d)} this year.` : `Old regime saves you ${inr(d)} this year.`));
+    $('tx-tb').innerHTML = rowsHTML([
+      ['Gross income', inr(sal + oth), inr(sal + oth)],
+      ['Standard deduction', '− ' + inr(n.sd), '− ' + inr(o.sd)],
+      ['Other deductions', '–', '− ' + inr(o.ded)],
+      ['Taxable income', inr(n.taxable), inr(o.taxable)],
+      ['Tax on slabs', inr(n.base), inr(o.base)],
+      ['Rebate u/s 87A', '− ' + inr(n.rebate), '− ' + inr(o.rebate)],
+      ['Surcharge', inr(n.sc), inr(o.sc)],
+      ['Cess (4%)', inr(n.cess), inr(o.cess)],
+      ['<b>Total tax</b>', '<b>' + inr(n.total) + '</b>', '<b>' + inr(o.total) + '</b>'],
+      ['Monthly equivalent', inr(n.total / 12), inr(o.total / 12)]
+    ]);
+    let prev = 0; const ti = n.taxable;
+    $('tx-slabs').innerHTML = NEW_SLABS.map(([lim, r]) => {
+      const lo = prev; prev = lim; if (lo >= Math.max(ti, 4e5) && lo > 0) return '';
+      const inBand = Math.max(0, Math.min(ti, lim) - lo), width = lim === Infinity ? Math.max(inBand, 1) : lim - lo;
+      return `<div class="row"><span>${r * 100}%</span><div><div class="bar"><i style="width:${Math.min(100, inBand / width * 100)}%;background:var(--grow)"></i></div><span>${short(lo)}${lim === Infinity ? '+' : ' to ' + short(lim)}: ${inr(inBand * r)} tax on ${short(inBand)}</span></div></div>`;
+    }).join('');
+  },
+  'capital-gains'() {
+    const type = $('cg-type').value, bd = new Date($('cg-buy').value), sd = new Date($('cg-sell').value);
+    const bv = num('cg-bv'), sv = num('cg-sv'), exp = num('cg-exp'), slab = +$('cg-slab').value, used = num('cg-used');
+    const valid = !isNaN(bd) && !isNaN(sd) && sd >= bd;
+    let months = valid ? (sd.getFullYear() - bd.getFullYear()) * 12 + sd.getMonth() - bd.getMonth() - (sd.getDate() < bd.getDate() ? 1 : 0) : 0;
+    const days = valid ? Math.round((sd - bd) / 864e5) : 0;
+    const limit = type === 'equity' ? 12 : 24, isLT = type !== 'debt' && valid && (months > limit || (months === limit && sd.getDate() > bd.getDate()));
+    const gain = sv - bv - exp;
+    let rate, exempt = 0, kind;
+    if (type === 'debt') { rate = slab; kind = 'Slab rate'; }
+    else if (isLT) { rate = .125; kind = 'Long term'; if (type === 'equity') exempt = Math.max(0, 125000 - used); }
+    else { rate = type === 'equity' ? .20 : slab; kind = 'Short term'; }
+    const taxable = Math.max(0, gain - exempt), base = taxable * rate, tax = base * 1.04;
+    T('cg-held', valid ? (months >= 12 ? `${Math.floor(months / 12)} yr ${months % 12} mo` : `${months} mo (${days} days)`) : 'Check dates');
+    T('cg-kind', gain < 0 ? 'Capital loss' : kind); T('cg-gain', short(gain)); T('cg-tax', inr(gain > 0 ? tax : 0));
+    setSplit('cg', [bv + exp, Math.max(0, gain - tax), gain > 0 ? tax : 0]);
+    $('cg-tb').innerHTML = rowsHTML([
+      ['Sale value', inr(sv)], ['Less: purchase cost', '− ' + inr(bv)], ['Less: expenses', '− ' + inr(exp)], ['Capital gain', inr(gain)],
+      ...(exempt ? [['Less: LTCG exemption (₹1.25 L limit)', '− ' + inr(Math.min(exempt, Math.max(0, gain)))]] : []),
+      ['Taxable gain', inr(taxable)], ['Tax rate', (rate * 100).toFixed(1).replace('.0', '') + '%' + (type === 'debt' || (!isLT && type !== 'equity') ? ' (your slab)' : '')],
+      ['Tax', inr(base)], ['Cess (4%)', inr(base * .04)], ['<b>Total tax</b>', '<b>' + inr(gain > 0 ? tax : 0) + '</b>'], ['Net gain after tax', inr(gain - (gain > 0 ? tax : 0))]
+    ]);
+    if (gain < 0) $('cg-tb').innerHTML += rowsHTML([['Short-term losses can be set off against any capital gains; long-term losses only against long-term gains. Unused losses carry forward 8 years.', '']]);
+  },
+  emi() {
+    const P = num('emi-amt'), r = num('emi-rate') / 1200, n = Math.max(1, Math.round(num('emi-yrs'))) * 12;
+    const extra = num('emi-extra'), once = num('emi-once'), onceM = (Math.max(1, Math.round(num('emi-onceY'))) - 1) * 12 + 1;
+    const emi = r ? P * r * (1 + r) ** n / ((1 + r) ** n - 1) : P / n;
+    const base = emi * n - P;
+    let bal = P, m = 0, totI = 0; const yrs = [];
+    while (bal > 0.5 && m < n) {
+      m++; const i = bal * r; let pr = Math.min(emi - i, bal); bal -= pr; totI += i;
+      let pre = 0; if (bal > 0) { pre = Math.min(bal, extra + (m === onceM ? once : 0)); bal -= pre; }
+      const y = Math.ceil(m / 12); yrs[y - 1] = yrs[y - 1] || {y, p:0, i:0, pre:0, bal:0};
+      Object.assign(yrs[y - 1], {p: yrs[y - 1].p + pr, i: yrs[y - 1].i + i, pre: yrs[y - 1].pre + pre, bal});
+    }
+    T('emi-emi', inr(emi)); T('emi-int', short(totI)); T('emi-tot', short(P + totI));
+    setSplit('emi', [P, totI]);
+    const s = $('emi-save');
+    if (extra > 0 || once > 0) { s.style.display = ''; s.textContent = `Prepaying saves ${short(base - totI)} in interest and closes the loan ${Math.floor((n - m) / 12)} yr ${(n - m) % 12} mo early.`; }
+    else s.style.display = 'none';
+    const mx = Math.max(...yrs.map(x => x.p + x.i + x.pre));
+    $('emi-bars').innerHTML = yrs.map(x => `<div class="row"><span>Year ${x.y}</span><div class="bar"><i style="width:${(x.p + x.pre) / mx * 100}%;background:var(--base)"></i><i style="width:${x.i / mx * 100}%;background:var(--int)"></i></div></div>`).join('');
+    $('emi-tb').innerHTML = rowsHTML(yrs.map(x => [x.y, inr(x.p), inr(x.i), x.pre ? inr(x.pre) : '–', inr(x.bal)]));
+  },
+  hra() {
+    const b = num('hra-basic') * 12, h = num('hra-recv') * 12, rent = num('hra-rent') * 12, p = +$('hra-city').value;
+    const a = h, c = Math.max(0, rent - .1 * b), d = b * p / 100, ex = Math.min(a, c, d);
+    T('hra-ex', inr(ex)); T('hra-tx', inr(h - ex)); setSplit('hra', [ex, h - ex]);
+    const mark = v => v === ex ? ' <b style="color:var(--grow)">← lowest</b>' : '';
+    $('hra-tb').innerHTML = rowsHTML([['Actual HRA received', inr(a) + mark(a)], ['Rent paid minus 10% of basic + DA', inr(c) + mark(c)], [`${p}% of basic + DA`, inr(d) + mark(d)]]);
+  },
+  tds() {
+    const reg = $('tds-seg').querySelector('.on').dataset.v, sal = num('tds-sal'), oth = num('tds-oth'), mon = Math.min(12, Math.max(1, Math.round(num('tds-mon')))), done = num('tds-done');
+    const t = reg === 'new' ? taxNew(sal, oth) : taxOld(sal, oth, num('tds-ded'), 'normal');
+    const mo = Math.max(0, t.total - done) / mon;
+    T('tds-mo', inr(mo)); T('tds-yr', inr(t.total)); T('tds-take', inr(sal / 12 - mo));
+    $('tds-ded').closest('.f').style.opacity = reg === 'new' ? .45 : 1;
+    $('tds-tb').innerHTML = rowsHTML([['Taxable income', inr(t.taxable)], ['Tax for the year incl. cess', inr(t.total)], ['Already deducted', '− ' + inr(done)], ['Left to deduct', inr(Math.max(0, t.total - done))], ['Spread over', mon + ' months'], ['<b>Monthly TDS</b>', '<b>' + inr(mo) + '</b>']]);
+  },
+  gst() {
+    const mode = $('gst-seg').querySelector('.on').dataset.v, a = num('gst-amt'), r = +$('gst-rate').value / 100, inter = $('gst-sup').value === 'inter';
+    const net = mode === 'ex' ? a : a / (1 + r), tax = net * r, gross = net + tax;
+    const f2 = v => '₹' + v.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+    T('gst-net', f2(net)); T('gst-tax', f2(tax)); T('gst-gross', f2(gross));
+    $('gst-tb').innerHTML = rowsHTML(inter ? [['IGST @ ' + r * 100 + '%', f2(tax)]] : [['CGST @ ' + r * 50 + '%', f2(tax / 2)], ['SGST @ ' + r * 50 + '%', f2(tax / 2)]]);
+  }
+};
+const today = new Date(); $('cg-sell').value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+/* segmented buttons */
+document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  s.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  run(s.closest('[data-view]').dataset.view);
+}));
+
+function run(id) { try { F[id] && F[id](); } catch (err) { console.error(err); } }
+const recalc = e => { const v = e.target.closest('[data-view]'); if (v && F[v.dataset.view]) run(v.dataset.view); };
+$('calcViews').addEventListener('input', recalc);
+$('calcViews').addEventListener('change', recalc);
+$('calcViews').addEventListener('calc', recalc);
+
+/* ---------- hero mini SIP ---------- */
+function hero() {
+  const a = +$('h-amt').value, y = +$('h-yrs').value, rows = sipSeries(a, 12, y, 0), L = rows[rows.length - 1];
+  T('h-amt-v', inr(a)); T('h-yrs-v', y + (y > 1 ? ' years' : ' year')); T('h-out', short(L.v));
+  areaChart($('h-chart'), rows.map(r => 'Y' + r.y), [{data: rows.map(r => r.v), color:'var(--grow)'}, {data: rows.map(r => r.inv), color:'var(--base)', fill:.6}]);
+}
+$('h-amt').addEventListener('input', hero); $('h-yrs').addEventListener('input', hero);
+
+/* ---------- forms (not connected yet) ---------- */
+$('newsForm').addEventListener('submit', e => { e.preventDefault(); T('newsMsg', 'Thanks! Newsletter sign-up will go live once the email service is connected.'); });
+$('contactForm').addEventListener('submit', e => { e.preventDefault(); T('contactMsg', 'The contact form is not connected yet. Please email hello@equitydecoded.in for now.'); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.buy'); if (!b) return;
+  b.textContent = b.dataset.free === '1' ? 'Download link coming soon' : 'Checkout coming soon';
+});
+
+/* ---------- routing ---------- */
+const views = [...document.querySelectorAll('[data-view]')];
+function route() {
+  let h = location.hash.slice(1) || 'home';
+  if (h === 'newsletter') { show('home'); return; }
+  if (!views.some(v => v.dataset.view === h)) h = 'home';
+  show(h); window.scrollTo(0, 0);
+}
+function show(h) {
+  views.forEach(v => v.classList.toggle('show', v.dataset.view === h));
+  const sec = C[h] || h === 'calculators' ? 'calc' : h;
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === sec));
+  $('links').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false');
+  if (h === 'home') hero();
+  if (F[h]) run(h);
+  charts.forEach(c => { ro.unobserve(c); if (c.offsetParent) ro.observe(c); });
+  document.title = h === 'home' ? 'EquityDecoded' : ((C[h] && C[h].name) || h[0].toUpperCase() + h.slice(1)) + ' · EquityDecoded';
+}
+addEventListener('hashchange', route);
+$('menuBtn').addEventListener('click', () => { const o = $('links').classList.toggle('open'); $('menuBtn').setAttribute('aria-expanded', o); });
+route();
+if (location.hash === '#newsletter') $('newsletter').scrollIntoView();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
