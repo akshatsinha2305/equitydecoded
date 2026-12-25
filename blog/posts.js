@@ -2,6 +2,15 @@
    To publish: add blog/<slug>.html (article body only) and put a new entry at the top of this list. */
 window.EQ_POSTS = [
   {
+    slug: 'sebi-kyc-rules-december-2026',
+    t: 'New KYC rules for mutual funds and demat accounts: what changed on 24 December 2026',
+    d: 'Less repeat paperwork, easier name changes and automatic delinking from firms you have left. Check your KYC status in five minutes.',
+    cat: 'Mutual funds',
+    c: '#2f6fed',
+    date: '2026-12-25',
+    read: 5
+  },
+  {
     slug: 'itr-deadline-31-december-2026',
     t: 'Missed your ITR or found a mistake? 31 December 2026 is the date that matters',
     d: 'Belated returns close on 31 December. Revisions stay open till 31 March 2027, but from 1 January they cost up to ₹5,000 under a new fee.',
