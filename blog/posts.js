@@ -2,6 +2,15 @@
    To publish: add blog/<slug>.html (article body only) and put a new entry at the top of this list. */
 window.EQ_POSTS = [
   {
+    slug: 'rbi-online-fraud-refund-rules-2027',
+    t: 'Lost money to online fraud? New RBI rules from 1 January 2027 can get you up to ₹25,000 back',
+    d: 'Report within five days, to your bank and to 1930. Plus why you may stop getting SMS alerts for payments of ₹500 or less.',
+    cat: 'Banking',
+    c: '#0f8a6a',
+    date: '2027-01-01',
+    read: 5
+  },
+  {
     slug: 'sebi-kyc-rules-december-2026',
     t: 'New KYC rules for mutual funds and demat accounts: what changed on 24 December 2026',
     d: 'Less repeat paperwork, easier name changes and automatic delinking from firms you have left. Check your KYC status in five minutes.',
